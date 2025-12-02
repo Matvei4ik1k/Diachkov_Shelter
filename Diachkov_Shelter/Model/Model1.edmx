@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Diachkov_ShelterModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Journal">
+          <Key>
+            <PropertyRef Name="Journal_id" />
+          </Key>
+          <Property Name="Journal_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="View_Animal_id" Type="int" Nullable="false" />
+          <Property Name="Date_Start" Type="date" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pasport" Type="bit" Nullable="false" />
+          <Property Name="Age" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Service" Type="nvarchar" MaxLength="500" />
+          <Property Name="Date_End" Type="date" />
+        </EntityType>
+        <EntityType Name="View_Animal">
+          <Key>
+            <PropertyRef Name="View_Animal_id" />
+          </Key>
+          <Property Name="View_Animal_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Journal__View_An__398D8EEE">
+          <End Role="View_Animal" Type="Self.View_Animal" Multiplicity="1" />
+          <End Role="Journal" Type="Self.Journal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="View_Animal">
+              <PropertyRef Name="View_Animal_id" />
+            </Principal>
+            <Dependent Role="Journal">
+              <PropertyRef Name="View_Animal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище Diachkov_ShelterModelContainer">
+          <EntitySet Name="Journal" EntityType="Self.Journal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="View_Animal" EntityType="Self.View_Animal" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Journal__View_An__398D8EEE" Association="Self.FK__Journal__View_An__398D8EEE">
+            <End Role="View_Animal" EntitySet="View_Animal" />
+            <End Role="Journal" EntitySet="Journal" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Diachkov_ShelterModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Journal">
+          <Key>
+            <PropertyRef Name="Journal_id" />
+          </Key>
+          <Property Name="Journal_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="View_Animal_id" Type="Int32" Nullable="false" />
+          <Property Name="Date_Start" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Pasport" Type="Boolean" Nullable="false" />
+          <Property Name="Age" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Service" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Date_End" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="View_Animal" Relationship="Self.FK__Journal__View_An__398D8EEE" FromRole="Journal" ToRole="View_Animal" />
+        </EntityType>
+        <EntityType Name="View_Animal">
+          <Key>
+            <PropertyRef Name="View_Animal_id" />
+          </Key>
+          <Property Name="View_Animal_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Journal" Relationship="Self.FK__Journal__View_An__398D8EEE" FromRole="View_Animal" ToRole="Journal" />
+        </EntityType>
+        <Association Name="FK__Journal__View_An__398D8EEE">
+          <End Role="View_Animal" Type="Self.View_Animal" Multiplicity="1" />
+          <End Role="Journal" Type="Self.Journal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="View_Animal">
+              <PropertyRef Name="View_Animal_id" />
+            </Principal>
+            <Dependent Role="Journal">
+              <PropertyRef Name="View_Animal_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Journal" EntityType="Self.Journal" />
+          <EntitySet Name="View_Animal" EntityType="Self.View_Animal" />
+          <AssociationSet Name="FK__Journal__View_An__398D8EEE" Association="Self.FK__Journal__View_An__398D8EEE">
+            <End Role="View_Animal" EntitySet="View_Animal" />
+            <End Role="Journal" EntitySet="Journal" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище Diachkov_ShelterModelContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="Journal">
+            <EntityTypeMapping TypeName="Diachkov_ShelterModel.Journal">
+              <MappingFragment StoreEntitySet="Journal">
+                <ScalarProperty Name="Journal_id" ColumnName="Journal_id" />
+                <ScalarProperty Name="View_Animal_id" ColumnName="View_Animal_id" />
+                <ScalarProperty Name="Date_Start" ColumnName="Date_Start" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Pasport" ColumnName="Pasport" />
+                <ScalarProperty Name="Age" ColumnName="Age" />
+                <ScalarProperty Name="Service" ColumnName="Service" />
+                <ScalarProperty Name="Date_End" ColumnName="Date_End" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_Animal">
+            <EntityTypeMapping TypeName="Diachkov_ShelterModel.View_Animal">
+              <MappingFragment StoreEntitySet="View_Animal">
+                <ScalarProperty Name="View_Animal_id" ColumnName="View_Animal_id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
